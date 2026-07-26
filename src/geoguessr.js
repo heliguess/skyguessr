@@ -404,7 +404,7 @@ function drawResult(actualX, actualZ) {
   const dp = unminedInstance.dataProjection;
 
   const guessPt = ol.proj.transform(guessCoords, dp, vp);
-  const actualPt = ol.proj.transform([actualX + 0.5, actualZ + 0.5], dp, vp);
+  const actualPt = ol.proj.transform([Number(actualX) + 0.5, Number(actualZ) + 0.5], dp, vp);
 
   const line = new ol.Feature({ geometry: new ol.geom.LineString([guessPt, actualPt]) });
   line.setStyle(
